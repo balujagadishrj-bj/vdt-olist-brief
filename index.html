@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Olist Insight Brief · BI014 Visualizing Data using Tableau</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+  :root { --navy:#1D2B4F; --accent:#E8743B; --teal:#127C7A; --ink:#1F2937; --muted:#6B7280; --line:#E5E1D8; --red:#B42318; --soft:#FFF6EF; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; color:var(--ink); background:#FAF8F4; line-height:1.55; }
+  header { background:var(--navy); color:#fff; padding:28px 20px 34px; }
+  .wrap { max-width:820px; margin:0 auto; }
+  .eyebrow { font-size:12px; letter-spacing:.12em; text-transform:uppercase; opacity:.75; }
+  h1 { font-family:Georgia, "Times New Roman", serif; font-weight:normal; font-size:32px; margin:8px 0 4px; }
+  header p { margin:0; opacity:.85; }
+  .wave { height:6px; background:linear-gradient(90deg,var(--accent),#F2B544 45%,var(--teal)); }
+  main { padding:28px 20px 60px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:12px; padding:24px; margin-bottom:18px; }
+  .card h2 { font-size:17px; margin:0 0 12px; color:var(--navy); }
+  label { display:block; font-weight:600; font-size:14px; margin:14px 0 6px; }
+  input[type=text], select { width:100%; padding:12px 14px; font-size:17px; border:1.5px solid #CBD2DC; border-radius:8px; background:#fff; color:var(--ink); }
+  #roll { text-transform:uppercase; letter-spacing:.05em; }
+  input:focus, select:focus { outline:none; border-color:var(--teal); box-shadow:0 0 0 3px rgba(18,124,122,.15); }
+  .check { display:flex; gap:10px; align-items:flex-start; margin-top:16px; font-size:14px; }
+  .check input { margin-top:4px; }
+  button { margin-top:18px; background:var(--accent); color:#fff; border:0; border-radius:8px; padding:13px 22px; font-size:16px; font-weight:600; cursor:pointer; }
+  button.sec { background:var(--navy); }
+  button:disabled { background:#A7B3BE; cursor:not-allowed; }
+  .msg { margin-top:12px; font-size:14px; min-height:18px; color:var(--red); }
+  #brief { display:none; }
+  .codebox { border:2px dashed var(--accent); background:var(--soft); border-radius:12px; padding:16px; text-align:center; margin-bottom:18px; }
+  .codebox .code { font-family:Consolas, "Courier New", monospace; font-size:26px; color:var(--red); letter-spacing:.05em; margin:4px 0; }
+  .meta { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:10px; margin:6px 0 4px; }
+  .meta div { background:#F6F4EF; border-radius:8px; padding:10px 12px; font-size:14px; }
+  .meta b { display:block; font-size:12px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); font-weight:600; }
+  table { width:100%; border-collapse:collapse; font-size:14px; margin-top:6px; }
+  th, td { border:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top; }
+  th { background:#F6F4EF; }
+  td.blank { width:110px; }
+  .q { font-family:Georgia, serif; font-size:19px; color:var(--navy); border-left:4px solid var(--accent); padding:4px 0 4px 14px; margin:8px 0 12px; }
+  ul, ol { margin:6px 0; padding-left:22px; }
+  li { margin-bottom:4px; }
+  .note { font-size:13px; color:var(--muted); }
+  footer { font-size:12px; color:var(--muted); text-align:center; padding:0 20px 30px; }
+  @media print {
+    header, .wave, #entry, #how, .noprint, footer { display:none !important; }
+    body { background:#fff; font-size:11pt; }
+    main { padding:0; }
+    .card { border:0; padding:0 0 10px; break-inside:avoid; }
+    .codebox { border:1.5px solid #999; }
+    .printhead { display:block !important; }
+  }
+  .printhead { display:none; font-size:12px; color:#555; margin-bottom:8px; }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="eyebrow">BI014 · Visualizing Data using Tableau · PGDM</div>
+  <h1>The Olist Insight Brief</h1>
+  <p>Individual assignment · Get your personal brief</p>
+</div></header>
+<div class="wave"></div>
+<main><div class="wrap">
+
+  <div class="card" id="how">
+    <h2>How this works</h2>
+    <ol>
+      <li>Everyone uses the same real dataset: the <strong>Brazilian E-Commerce Public Dataset by Olist</strong> (about 100,000 orders, 2016 to 2018).</li>
+      <li>Your roll number decides your <strong>product category</strong>, your <strong>Brazilian state</strong>, your <strong>business question</strong> and the <strong>manager</strong> you write for. No two briefs are alike, so check yours carefully.</li>
+      <li>You build a dashboard in Tableau Public, publish it, and write a persuasive memo that uses it. Put your <strong>brief code</strong> in the dashboard title and in the memo's file name.</li>
+    </ol>
+  </div>
+
+  <div class="card" id="entry">
+    <h2>Get your brief</h2>
+    <label for="bt">Batch</label>
+    <select id="bt"><option value="">Select your batch</option><option>Group 1</option><option>Group 2</option></select>
+    <label for="nm">Full name</label>
+    <input id="nm" type="text" placeholder="As on the class register" autocomplete="name">
+    <label for="roll">Roll number</label>
+    <input id="roll" type="text" placeholder="e.g. 24PGDM101" autocomplete="off">
+    <div class="check"><input id="ok" type="checkbox"><span>I confirm the roll number is mine. Work done on someone else's brief scores zero.</span></div>
+    <button id="go" disabled>Show my brief</button>
+    <div id="msg" class="msg"></div>
+  </div>
+
+  <div id="brief">
+    <div class="printhead">BI014 Visualizing Data using Tableau · Individual assignment · The Olist Insight Brief</div>
+    <div class="codebox">
+      <div>Your brief code</div>
+      <div class="code" id="bcode"></div>
+      <div class="note" id="who"></div>
+    </div>
+
+    <div class="card">
+      <h2>1. Your assignment at a glance</h2>
+      <div class="meta">
+        <div><b>Product category</b><span id="mCat"></span></div>
+        <div><b>Focus state</b><span id="mState"></span></div>
+        <div><b>Business question</b><span id="mQ"></span></div>
+        <div><b>You are writing to</b><span id="mAud"></span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>2. The situation</h2>
+      <p>Olist is a Brazilian marketplace that lets small shops sell through the big online stores. It shares anonymised order data publicly. You have joined Olist's analytics team as a summer analyst. <span class="audC"></span> has asked you to look at <strong class="cat"></strong> orders from customers in <strong class="st"></strong> and come back with one clear recommendation.</p>
+      <div class="q" id="qtext"></div>
+      <p id="qwhy"></p>
+      <p id="audwhy"></p>
+    </div>
+
+    <div class="card">
+      <h2>3. Data rules (everyone)</h2>
+      <ul>
+        <li>Use the Kaggle dataset <em>Brazilian E-Commerce Public Dataset by Olist</em> (the file your faculty posts on Moodle is the same). Join the tables you need: orders, order items, products, the category name translation, customers, and reviews or payments.</li>
+        <li>Keep only orders with status <strong>delivered</strong> that were <strong>purchased between 1 January 2017 and 31 August 2018</strong>.</li>
+        <li>Your category: in the products table it is <code id="pt"></code>; in English it is <code id="en"></code>. Your state is the <strong>customer</strong> state <code id="sc"></code>.</li>
+        <li>An order "belongs" to your category if it has at least one item from that category. Count orders with <code>COUNTD([Order Id])</code>, not row counts. Joining items to reviews or payments repeats rows, so work out order-level figures (for example with a <code>{FIXED [Order Id] : ...}</code> calculation) before averaging.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>4. Numbers you must report</h2>
+      <p class="note">Put these in a table at the end of your memo. Give percentages to one decimal place, and scores, days and money (Brazilian reais, R$) to two decimal places. They are checked against the faculty key.</p>
+      <table><thead><tr><th>#</th><th>Metric and exact definition</th><th>Your value</th></tr></thead><tbody id="mt"></tbody></table>
+    </div>
+
+    <div class="card">
+      <h2>5. What to build: the dashboard</h2>
+      <ul>
+        <li>Publish one dashboard on <strong>Tableau Public</strong> under your own profile. The title must include your brief code.</li>
+        <li>At least <strong>four views</strong>, including: a <strong>map of Brazil by state</strong> for your category with your state highlighted; a <strong>trend over time</strong> (by month); a direct <strong>comparison of your state with Brazil as a whole</strong>; and <span id="qviz"></span></li>
+        <li>At least one <strong>filter or dashboard action</strong> that a manager would actually use.</li>
+        <li>A short text box with your <strong>headline finding</strong> in one sentence.</li>
+        <li>A source line: "Data: Olist, Brazilian E-Commerce Public Dataset (Kaggle), CC BY-NC-SA 4.0".</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>6. What to write: the memo</h2>
+      <ul>
+        <li>An <strong>800 to 1,000 word memo</strong> to <span class="aud"></span>, saved as a PDF named <code id="fn"></code>.</li>
+        <li>Open with your <strong>recommendation</strong> in the first two lines. Then give <strong>three pieces of evidence</strong>, each tied to a number from Section 4 and to a view on your dashboard. Write for what this manager cares about.</li>
+        <li>Include <strong>two annotated screenshots</strong> of your dashboard and the <strong>Tableau Public link</strong>.</li>
+        <li>State <strong>one honest limitation</strong> of the evidence (sample size, time window, what the data cannot tell you).</li>
+        <li>End with the <strong>specific decision</strong> you want the manager to take, and how you would know in three months whether it worked.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>7. Submission and marking (25 marks)</h2>
+      <table><thead><tr><th>Component</th><th>Marks</th></tr></thead><tbody>
+        <tr><td>Section 4 numbers correct (checked against the key)</td><td>5</td></tr>
+        <tr><td>Dashboard: right chart choices, clarity, map, interactivity, labelling</td><td>6</td></tr>
+        <tr><td>Interpretation: what the numbers mean, compared with Brazil, with honest caveats</td><td>6</td></tr>
+        <tr><td>Persuasive memo: recommendation, evidence, written for your manager</td><td>5</td></tr>
+        <tr><td>Live walkthrough in class (about 2 minutes, on your own dashboard)</td><td>3</td></tr>
+      </tbody></table>
+      <ul style="margin-top:12px">
+        <li>Submit the memo PDF (with your Tableau Public link inside) on Moodle by the deadline your faculty gives you.</li>
+        <li>In the walkthrough session you open your published dashboard and answer one question about it, for example "filter to 2018 only: what changes, and does your recommendation still hold?"</li>
+        <li>You may use AI tools to help with wording, but every number and every chart must come from your own Tableau work. You must be able to explain any calculation you used.</li>
+      </ul>
+    </div>
+
+    <div class="noprint">
+      <button class="sec" onclick="window.print()">Print or save this brief as PDF</button>
+      <button onclick="location.reload()">Start again</button>
+    </div>
+  </div>
+</div></main>
+<footer>Data: Olist, Brazilian E-Commerce Public Dataset, published on Kaggle under CC BY-NC-SA 4.0. Brief generator for classroom use.</footer>
+
+<script>
+(function(){
+  var VERSION = "VDT-OLIST-2027-v1";
+  function fnv(str){ var h=0x811c9dc5; for(var i=0;i<str.length;i++){ h^=str.charCodeAt(i); h=Math.imul(h,0x01000193)>>>0; } return h>>>0; }
+  function rng(a){ return function(){ a|=0; a=a+0x6D2B79F5|0; var t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
+
+  var CATS = [
+    ["bed_bath_table","cama_mesa_banho","Bed, bath and table"],
+    ["health_beauty","beleza_saude","Health and beauty"],
+    ["sports_leisure","esporte_lazer","Sports and leisure"],
+    ["computers_accessories","informatica_acessorios","Computers and accessories"],
+    ["furniture_decor","moveis_decoracao","Furniture and decor"],
+    ["housewares","utilidades_domesticas","Housewares"],
+    ["watches_gifts","relogios_presentes","Watches and gifts"],
+    ["telephony","telefonia","Telephony"],
+    ["auto","automotivo","Auto parts and accessories"],
+    ["toys","brinquedos","Toys"]
+  ];
+  var STATES = [["SP","São Paulo"],["RJ","Rio de Janeiro"],["MG","Minas Gerais"],["RS","Rio Grande do Sul"],["PR","Paraná"],["SC","Santa Catarina"]];
+  var Q = [
+    { t:"Delivery promise",
+      q:"Are late deliveries costing us customer goodwill in this category and state?",
+      why:"Olist shows each buyer an estimated delivery date at checkout. Missing it may drag down review scores, and review scores drive which sellers the big stores keep.",
+      viz:"a view that shows <strong>review scores for on-time versus late orders</strong>.",
+      m:[["Number of delivered orders in your category and state","COUNTD of Order Id after all filters."],
+         ["On-time delivery rate (%)","Share of those orders where the delivered-to-customer date is on or before the estimated delivery date (compare dates, ignore time of day)."],
+         ["Average delivery time (days)","Average over orders of DATEDIFF('day', purchase timestamp, delivered-to-customer date)."],
+         ["Average review score, on-time orders","Order-level average review score (average the reviews of each order first), for on-time orders only."],
+         ["Average review score, late orders","As above, for late orders only. Also note how many late orders there were."],
+         ["On-time delivery rate (%) for your category, all of Brazil","Same definition as metric 2, without the state filter."]] },
+    { t:"Freight burden",
+      q:"Is the cost of freight putting buyers off this category in this state?",
+      why:"Buyers in Brazil pay freight on top of the product price. Where freight is a large share of the bill, a free-shipping threshold or a regional warehouse might win more orders.",
+      viz:"a view that shows <strong>freight as a share of product price</strong> across states.",
+      m:[["Number of delivered orders in your category and state","COUNTD of Order Id after all filters."],
+         ["Total product revenue (R$)","SUM of item price for your category's items (freight excluded)."],
+         ["Average product price per item (R$)","AVG of item price for your category's items."],
+         ["Average freight per item (R$)","AVG of item freight value for your category's items."],
+         ["Freight share (%)","SUM(freight value) / SUM(price) for your category's items."],
+         ["Freight share (%) for your category, all of Brazil","Same definition as metric 5, without the state filter."]] },
+    { t:"Growth and timing",
+      q:"Is this category growing in this state, and when should we push our promotions?",
+      why:"Olist grew fast in 2017 and 2018, so plain growth figures flatter everyone. The real question is whether this category in this state is growing faster or slower than the category nationally, and which months matter most.",
+      viz:"a view that shows <strong>orders by month</strong> with 2017 and 2018 easy to compare.",
+      m:[["Number of delivered orders in your category and state","COUNTD of Order Id after all filters (whole period)."],
+         ["Orders, January to August 2017","COUNTD of Order Id with purchase date from 1 Jan to 31 Aug 2017."],
+         ["Orders, January to August 2018","COUNTD of Order Id with purchase date from 1 Jan to 31 Aug 2018."],
+         ["Growth (%)","(Jan–Aug 2018 orders ÷ Jan–Aug 2017 orders) − 1."],
+         ["Peak month","The calendar month (e.g. November 2017) with the most orders in the whole period. If two months tie, name both."],
+         ["Growth (%) for your category, all of Brazil","Same definition as metric 4, without the state filter."]] },
+    { t:"Payment behaviour",
+      q:"How do buyers in this state pay for this category, and should we promote instalment offers?",
+      why:"Brazilian shoppers often split card payments into monthly instalments (parcelas). Others pay by boleto, a bank slip paid in cash. Knowing the mix tells marketing which offer to lead with.",
+      viz:"a view that shows the <strong>payment-type mix and instalment pattern</strong>.",
+      m:[["Number of delivered orders in your category and state","COUNTD of Order Id after all filters."],
+         ["Credit card share (%)","Share of orders with at least one credit card payment."],
+         ["Boleto share (%)","Share of orders with at least one boleto payment."],
+         ["Average instalments (credit card orders)","For orders paid by credit card, take each order's highest number of instalments, then average over those orders."],
+         ["Share of credit card orders with 6 or more instalments (%)","Using the order-level instalment number from metric 4."],
+         ["Credit card share (%) for your category, all of Brazil","Same definition as metric 2, without the state filter."]] }
+  ];
+  var AUD = [
+    ["Head of Category","the Head of Category","This manager decides which sellers and products get promoted, and is judged on category sales and customer ratings. Use the language of growth, assortment and customer experience."],
+    ["Regional Operations Manager","the Regional Operations Manager","This manager runs carriers and warehouses for the region, and is judged on cost and service levels. Use the language of service, cost and process."],
+    ["Chief Financial Officer","the Chief Financial Officer","This person controls the budget and will ask what your recommendation costs and what it returns. Use the language of revenue, cost and risk, and keep it short."]
+  ];
+
+  function norm(r){ return (r||"").toUpperCase().replace(/[^A-Z0-9]/g,""); }
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];}); }
+
+  function make(roll){
+    var r = rng(fnv(VERSION+"|"+roll));
+    var c = Math.floor(r()*CATS.length), s = Math.floor(r()*STATES.length), q = Math.floor(r()*Q.length), a = Math.floor(r()*AUD.length);
+    var h = ("00000000"+fnv("CHK|"+VERSION+"|"+roll).toString(16).toUpperCase()).slice(-8).slice(0,4);
+    var cc = ("0"+(c+1)).slice(-2);
+    return { c:c, s:s, q:q, a:a, code:"VD-C"+cc+"-"+STATES[s][0]+"-Q"+(q+1)+"-R"+(a+1)+"-"+h };
+  }
+
+  function check(){
+    var ok = $("bt").value && $("nm").value.trim().length>1 && norm($("roll").value).length>=5 && $("ok").checked;
+    $("go").disabled = !ok;
+  }
+  ["bt","nm","roll","ok"].forEach(function(id){ $(id).addEventListener("input",check); $(id).addEventListener("change",check); });
+
+  $("go").addEventListener("click",function(){
+    var roll = norm($("roll").value);
+    if(!/^[A-Z0-9]{5,15}$/.test(roll)){ $("msg").textContent="Please check the roll number."; return; }
+    var b = make(roll), C = CATS[b.c], S = STATES[b.s], QQ = Q[b.q], A = AUD[b.a];
+    var name = $("nm").value.trim(), batch = $("bt").value;
+    $("bcode").textContent = b.code;
+    $("who").textContent = name + " · " + roll + " · " + batch;
+    $("mCat").textContent = C[2]; $("mState").textContent = S[1]+" ("+S[0]+")";
+    $("mQ").textContent = "Q"+(b.q+1)+" · "+QQ.t; $("mAud").textContent = A[0];
+    document.querySelectorAll(".aud").forEach(function(e){ e.textContent = A[1]; });
+    document.querySelectorAll(".audC").forEach(function(e){ e.textContent = A[1].charAt(0).toUpperCase()+A[1].slice(1); });
+    document.querySelectorAll(".cat").forEach(function(e){ e.textContent = C[2].toLowerCase(); });
+    document.querySelectorAll(".st").forEach(function(e){ e.textContent = S[1]; });
+    $("qtext").textContent = "“"+QQ.q+"”";
+    $("qwhy").textContent = QQ.why;
+    $("audwhy").innerHTML = "<strong>About your reader.</strong> "+esc(A[2]);
+    $("pt").textContent = C[1]; $("en").textContent = C[0]; $("sc").textContent = S[0];
+    $("qviz").innerHTML = QQ.viz;
+    $("fn").textContent = b.code+"_"+roll+".pdf";
+    $("mt").innerHTML = QQ.m.map(function(m,i){ return "<tr><td>"+(i+1)+"</td><td><strong>"+esc(m[0])+"</strong><br><span class='note'>"+esc(m[1])+"</span></td><td class='blank'></td></tr>"; }).join("");
+    document.title = b.code + " · Olist Insight Brief";
+    $("entry").style.display="none"; $("how").style.display="none"; $("brief").style.display="block";
+    window.scrollTo(0,0);
+  });
+  window.__vdtMake = make;
+})();
+</script>
+</body>
+</html>
